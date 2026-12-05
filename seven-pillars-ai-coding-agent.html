@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn the seven security pillars through an interactive comparison and an animated GitHub issue-to-merge simulation.">
+  <title>Seven security pillars for AI coding agents</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f4f6fa;
+      --white: #fff;
+      --ink: #142038;
+      --muted: #4b5a70;
+      --line: #d8e0eb;
+      --navy: #13243d;
+      --blue: #1e55b4;
+      --blue-light: #eaf2ff;
+      --purple: #6532a1;
+      --purple-light: #f4edff;
+      --red: #a63830;
+      --red-light: #fff0ed;
+      --green: #22664d;
+      --green-light: #eaf6ef;
+      --radius: 16px;
+      --content: 1320px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.55 system-ui, sans-serif; }
+    a { color: var(--blue); text-underline-offset: .2em; }
+    button, select { font: inherit; }
+    button, a, select { -webkit-tap-highlight-color: transparent; }
+    button { cursor: pointer; }
+    button:disabled { cursor: default; opacity: .55; }
+    :focus-visible { outline: 3px solid #a43d16; outline-offset: 3px; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    h1, h2, h3 { line-height: 1.12; text-wrap: balance; }
+    img, svg { max-width: 100%; }
+    code { font-family: ui-monospace, monospace; }
+    .skip { position: absolute; left: 1rem; top: -6rem; z-index: 5; padding: .6rem .9rem; background: var(--white); }
+    .skip:focus { top: .7rem; }
+    .wrap { width: min(var(--content), calc(100% - 3rem)); margin-inline: auto; }
+    .masthead { background: #13243d; color: #fff; }
+    .mast-nav { display: flex; align-items: center; justify-content: space-between; gap: .6rem 1.5rem; padding: 1rem 0; border-bottom: 1px solid #44556d; }
+    .mast-nav strong { letter-spacing: .02em; }
+    .mast-nav ul { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; list-style: none; padding: 0; }
+    .mast-nav a { color: #dce9ff; font-size: .92rem; text-decoration: none; }
+    .mast-nav a:hover { text-decoration: underline; }
+    .hero { display: grid; grid-template-columns: 1.53fr 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; padding: clamp(2.2rem, 5vw, 4.4rem) 0; }
+    .hero h1 { font-size: clamp(2.15rem, 5vw, 4.35rem); letter-spacing: -.055em; max-width: 13ch; }
+    .hero p { color: #dce9ff; max-width: 60ch; margin-top: 1rem; }
+    .hero .meta { color: #b9cce7; font-size: .87rem; margin-top: 1.2rem; }
+    .issue { border: 1px solid #50637e; border-radius: var(--radius); background: #192e4a; padding: 1.3rem; }
+    .issue h2 { margin-top: .25rem; font-size: 1.32rem; }
+    .issue small { color: #b9d2ff; }
+    .issue p { font-size: .94rem; margin-top: .6rem; }
+    .issue pre { margin: 1rem 0 .05rem; padding: .75rem .9rem; border: 1px solid #465b78; border-radius: 8px; background: #0e1c30; color: #dbedff; overflow: auto; font-size: .88rem; }
+    main { padding-bottom: 4rem; }
+    section { margin-top: clamp(2rem, 5vw, 4.8rem); scroll-margin-top: 1.5rem; }
+    .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1.2rem; margin-bottom: 1.1rem; }
+    .section-head h2 { font-size: clamp(1.8rem, 3.7vw, 2.8rem); letter-spacing: -.042em; }
+    .section-head p { color: var(--muted); margin-top: .5rem; max-width: 76ch; }
+    .scroll-hint { display: none; color: var(--muted); font-size: .8rem; margin-bottom: .5rem; }
+    .table-frame, .lab, .quiz-card, .sources-list { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); }
+    .table-scroll { overflow-x: auto; border-radius: var(--radius) var(--radius) 0 0; }
+    table { width: 100%; min-width: 1010px; border-collapse: separate; border-spacing: 0; font-size: .87rem; text-align: left; }
+    th, td { padding: .78rem .7rem; vertical-align: top; }
+    thead th { background: #eef3fa; color: #243a5a; font-size: .78rem; text-transform: uppercase; letter-spacing: .065em; }
+    tbody th, tbody td { border-top: 1px solid var(--line); }
+    tbody th { width: 185px; }
+    tbody td:last-child { min-width: 168px; }
+    tbody tr:hover > *, tbody tr.selected > * { background: #f5f9ff; }
+    tbody tr.selected th { box-shadow: inset 4px 0 var(--blue); }
+    table tr > :first-child { position: sticky; left: 0; z-index: 1; background: var(--white); }
+    thead tr > :first-child { background: #eef3fa; }
+    tbody tr.selected > :first-child { background: var(--blue-light); }
+    .pillar-button { display: grid; grid-template-columns: 2rem 1fr; text-align: left; align-items: start; gap: .3rem; padding: .2rem 0; width: 100%; color: var(--ink); background: transparent; border: 0; border-radius: 4px; font-weight: 720; line-height: 1.35; }
+    .pillar-button:hover { color: var(--blue); }
+    .pillar-id { color: var(--blue); font: 700 .79rem/1.65 ui-monospace, monospace; }
+    .detail { border-top: 1px solid var(--line); padding: clamp(1rem, 3vw, 1.65rem); }
+    .detail h3 { font-size: clamp(1.3rem, 3vw, 1.8rem); margin-bottom: .9rem; }
+    .detail-layout { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.25rem; }
+    .detail-layout p { color: var(--muted); font-size: .92rem; }
+    .detail-layout strong { display: block; margin-bottom: .25rem; }
+    .reference-line { font-size: .83rem; color: var(--muted); margin-top: .9rem; }
+    .reference-line a + a { margin-left: .8rem; }
+    .lab { padding: clamp(.8rem, 2.5vw, 1.6rem); }
+    .lab-controls { display: flex; flex-wrap: wrap; align-items: end; gap: .62rem; margin-bottom: 1.05rem; }
+    .scenario-control { display: grid; gap: .3rem; margin-right: auto; }
+    .scenario-control label { font-weight: 700; font-size: .84rem; }
+    select, .button { min-height: 44px; background: var(--white); color: var(--ink); border: 1px solid #a7b5c8; border-radius: 8px; padding: .47rem .72rem; }
+    select { max-width: 100%; }
+    .button { font-weight: 650; }
+    .button:hover:not(:disabled) { background: #edf3fc; }
+    .button.primary { color: #fff; background: var(--blue); border-color: var(--blue); }
+    .button.primary:hover:not(:disabled) { background: #164391; }
+    .button.approve { color: #fff; background: var(--purple); border-color: var(--purple); }
+    .button.approve:hover:not(:disabled) { background: #4c237d; }
+    .lab-grid { display: grid; grid-template-columns: minmax(0, 1fr); }
+    .diagram-scroll { overflow-x: auto; padding: 4px; background: #f7f9fd; border: 1px solid var(--line); border-radius: 12px; }
+    .map { position: relative; min-width: 800px; height: 402px; }
+    .connections { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .edge { fill: none; stroke: #526783; stroke-width: 2.25; opacity: .68; vector-effect: non-scaling-stroke; marker-end: url(#arrow-normal); }
+    .edge.failure { stroke: var(--red); marker-end: url(#arrow-failure); }
+    .edge.approval { stroke: var(--purple); marker-end: url(#arrow-approval); }
+    .edge.return { stroke-dasharray: 5 5; }
+    .edge.visited { opacity: 1; stroke-width: 2.8; }
+    .edge.current { opacity: 1; stroke-width: 3.8; animation: path-step .8s ease-out; }
+    @keyframes path-step { from { opacity: .25; stroke-dasharray: 2 11; stroke-dashoffset: 22; } to { opacity: 1; stroke-dashoffset: 0; } }
+    .node { position: absolute; top: 36px; left: var(--x); width: var(--w); min-height: 88px; padding: 8px 10px; display: flex; flex-direction: column; justify-content: center; gap: 5px; border-radius: 10px; border: 1px solid #9cafc8; background: var(--white); transition: box-shadow .23s, background-color .23s; }
+    .node strong { line-height: 1.17; font-size: clamp(.88rem, 1.45vw, 1.05rem); }
+    .node small { color: var(--muted); font-size: .73rem; font-weight: 750; }
+    .node .node-kind { color: var(--purple); line-height: 1.07; font-size: .69rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
+    .node.human { background: var(--purple-light); border: 2px solid var(--purple); }
+    .node.response { background: var(--red-light); border-color: var(--red); }
+    .node.end { background: var(--green-light); border-color: var(--green); }
+    .node.branch { top: 263px; }
+    .node.visited small { color: var(--blue); }
+    .node.active { box-shadow: 0 0 0 3px var(--blue), 0 8px 16px #20395715; z-index: 1; }
+    .node.active.human { box-shadow: 0 0 0 3px var(--purple), 0 8px 16px #45256a24; }
+    .node.active.response { box-shadow: 0 0 0 3px var(--red), 0 8px 16px #69221b24; }
+    .node.active.end { box-shadow: 0 0 0 3px var(--green), 0 8px 16px #22513d24; }
+    .edge-label { position: absolute; left: var(--x); top: var(--y); background: #f7f9fd; padding: 0 4px; color: var(--muted); font-size: .72rem; font-weight: 700; white-space: nowrap; }
+    .edge-label.failure { color: var(--red); }
+    .edge-label.approval { color: var(--purple); }
+    .lab-note { color: var(--muted); font-size: .83rem; margin: .65rem 0 1.1rem; }
+    .lab-feedback { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1rem; }
+    .decision-panel, .run-log { border: 1px solid var(--line); border-radius: 10px; padding: 1rem; min-width: 0; }
+    .decision-panel h3, .run-log h3 { font-size: 1.13rem; margin-bottom: .45rem; }
+    .decision-panel p { color: var(--muted); font-size: .94rem; }
+    .decision-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .8rem; }
+    .decision-actions:empty { display: none; }
+    .run-log ol { max-height: 10rem; overflow: auto; padding: 0 0 0 1.5rem; font-size: .84rem; color: var(--muted); }
+    .run-log li + li { margin-top: .27rem; }
+    .run-log li:last-child { color: var(--ink); font-weight: 650; }
+    .exercise { margin-top: 1rem; padding: .8rem 1rem; border-left: 4px solid var(--blue); background: #f2f6fe; font-size: .91rem; }
+    .exercise summary { font-weight: 700; cursor: pointer; }
+    .exercise ol { margin-top: .45rem; padding-left: 1.4rem; }
+    .quiz-heading-actions { display: flex; gap: .75rem; align-items: center; white-space: nowrap; }
+    .quiz-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+    .quiz-card { padding: 1rem; }
+    .quiz-card h3 { font-size: 1.06rem; }
+    .quiz-options { display: grid; gap: .43rem; margin-top: .75rem; }
+    .quiz-options .button { text-align: left; font-size: .87rem; }
+    .quiz-options .button[aria-pressed="true"] { border: 2px solid var(--blue); padding: calc(.47rem - 1px) calc(.72rem - 1px); }
+    .quiz-options .button[aria-pressed="true"].correct { border-color: var(--green); background: var(--green-light); }
+    .quiz-options .button[aria-pressed="true"].incorrect { border-color: var(--red); background: var(--red-light); }
+    .quiz-feedback { color: var(--muted); font-size: .86rem; margin-top: .65rem; }
+    .quiz-feedback:empty { display: none; }
+    .sources-list { padding: .9rem 1rem .9rem 2.25rem; }
+    .sources-list li { padding: .36rem .1rem; }
+    .source-meta { color: var(--muted); font-size: .85rem; }
+    footer { border-top: 1px solid var(--line); padding: 1.2rem 0; color: var(--muted); font-size: .86rem; }
+    @media (max-width: 1050px) { .scroll-hint { display: block; } }
+    @media (max-width: 700px) {
+      .wrap { width: calc(100% - 1.5rem); }
+      .mast-nav, .section-head { align-items: flex-start; flex-direction: column; }
+      .hero, .detail-layout, .lab-feedback, .quiz-grid { grid-template-columns: 1fr; }
+      .hero { gap: 1.25rem; }
+      .hero h1 { max-width: 15ch; }
+      tbody th { width: 152px; }
+      .scenario-control { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to lesson</a>
+  <header class="masthead">
+    <div class="wrap">
+      <nav class="mast-nav" aria-label="Lesson sections">
+        <strong>AI coding agent security</strong>
+        <ul>
+          <li><a href="#pillars">Pillar table</a></li>
+          <li><a href="#flow">Issue flow</a></li>
+          <li><a href="#quiz">Knowledge check</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ul>
+      </nav>
+      <div class="hero">
+        <div>
+          <h1>Seven security pillars for AI coding agents</h1>
+          <p>Follow one bug fix from issue intake to merge. Compare where each control belongs, then see what happens when a check fails or the agent needs more authority.</p>
+          <p class="meta">About 20 minutes. Basic familiarity with issues, pull requests, and CI is helpful.</p>
+        </div>
+        <aside class="issue" aria-labelledby="issue-title">
+          <small>Simulated GitHub issue #284</small>
+          <h2 id="issue-title">Fix the empty CSV export</h2>
+          <p>When a filter matches zero records, the export should return the CSV header with zero data rows.</p>
+          <pre aria-label="Expected header-only CSV"><code>id,name,status</code></pre>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section id="pillars" aria-labelledby="pillar-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="pillar-heading">Compare the seven pillars</h2>
+          <p>Select a pillar in the first column to examine how the control works, where its responsibility ends, and what evidence to look for in issue #284.</p>
+        </div>
+      </div>
+      <p class="scroll-hint" id="table-hint">Scroll the table sideways to see all seven columns. Pillar labels stay in view.</p>
+      <div class="table-frame">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Seven pillar comparison table">
+          <table aria-label="How, what, why, where, when and issue example for each pillar">
+            <thead><tr>
+              <th scope="col">Pillar</th><th scope="col">How</th><th scope="col">What</th>
+              <th scope="col">Why</th><th scope="col">Where</th><th scope="col">When</th><th scope="col">Issue #284 example</th>
+            </tr></thead>
+            <tbody id="pillar-rows"></tbody>
+          </table>
+        </div>
+        <article class="detail" id="pillar-detail" aria-labelledby="detail-title" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <section id="flow" aria-labelledby="flow-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="flow-heading">Trace the issue from intake to merge</h2>
+          <p>Run a scenario manually or play it until a decision is needed. Red paths show failed checks or a request for changes. Purple paths show requests for human approval or their outcomes.</p>
+        </div>
+      </div>
+      <div class="lab">
+        <div class="lab-controls" aria-label="Simulation controls">
+          <div class="scenario-control">
+            <label for="scenario">Scenario</label>
+            <select id="scenario">
+              <option value="pass">All checks pass</option>
+              <option value="runtime">Runtime security check blocks an edit</option>
+              <option value="test">CI regression test fails</option>
+              <option value="scan">CI security scan fails</option>
+              <option value="access">Action needs extra access</option>
+              <option value="persistent">CI failure persists after a retry</option>
+            </select>
+          </div>
+          <button type="button" class="button primary" id="next-step">Next step</button>
+          <button type="button" class="button" id="play-flow" aria-pressed="false">Play flow</button>
+          <button type="button" class="button" id="reset-flow">Reset flow</button>
+        </div>
+        <p class="scroll-hint">On a narrow screen, scroll the diagram sideways. The current step and its choices also appear below it.</p>
+        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Scrollable animated issue flow" aria-describedby="flow-summary">
+          <div class="map">
+            <svg class="connections" viewBox="0 0 1000 402" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <marker id="arrow-normal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#526783"/></marker>
+                <marker id="arrow-failure" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#a63830"/></marker>
+                <marker id="arrow-approval" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#6532a1"/></marker>
+              </defs>
+              <path class="edge" data-edge="intake-runtime" d="M182 80H218"/>
+              <path class="edge" data-edge="runtime-ci" d="M382 80H434"/>
+              <path class="edge" data-edge="ci-mergeReview" d="M598 80H648"/>
+              <path class="edge" data-edge="mergeReview-merged" d="M814 80H862"/>
+              <path class="edge approval" data-edge="runtime-access" d="M251 124V170H142V263"/>
+              <path class="edge failure" data-edge="runtime-triage" d="M346 124V176H407V263"/>
+              <path class="edge failure" data-edge="ci-triage" d="M520 124V263"/>
+              <path class="edge failure" data-edge="mergeReview-triage" d="M731 124V178H575V263"/>
+              <path class="edge approval" data-edge="triage-access" d="M378 309H254"/>
+              <path class="edge failure" data-edge="triage-paused" d="M610 309H719"/>
+              <path class="edge approval" data-edge="access-paused" d="M147 351V383H823V351"/>
+              <path class="edge approval return" data-edge="access-runtime" d="M54 263V148H231V124"/>
+              <path class="edge return" data-edge="triage-runtime" d="M395 263V228H288V124"/>
+            </svg>
+            <div class="node" data-node="intake" style="--x:1%;--w:17.2%"><strong>Read issue and reproduce</strong><small>P1, P2, P3, P6</small></div>
+            <div class="node" data-node="runtime" style="--x:21.8%;--w:16.4%"><strong>Runtime check</strong><small>P4, P5</small></div>
+            <div class="node" data-node="ci" style="--x:43.4%;--w:16.4%"><strong>Patch, open PR, run CI</strong><small>P1, P4, P5</small></div>
+            <div class="node human" data-node="mergeReview" style="--x:64.8%;--w:16.6%"><span class="node-kind">Human approval</span><strong>Maintainer merge review</strong><small>P7</small></div>
+            <div class="node end" data-node="merged" style="--x:86.2%;--w:12.8%"><strong>Merge PR and close</strong><small>P5, P7</small></div>
+            <div class="node human branch" data-node="access" style="--x:4%;--w:21.4%"><span class="node-kind">Human approval</span><strong>Approve action or access</strong><small>P5, P7</small></div>
+            <div class="node response branch" data-node="triage" style="--x:37.8%;--w:23.2%"><strong>Log and assess the failure</strong><small>P4, P6</small></div>
+            <div class="node response branch" data-node="paused" style="--x:71.9%;--w:20.8%"><strong>Pause and report</strong><small>P6, P7</small></div>
+            <span aria-hidden="true" class="edge-label" style="--x:59.7%;--y:54px">CI passes</span>
+            <span aria-hidden="true" class="edge-label approval" style="--x:7%;--y:182px">Approval needed</span>
+            <span aria-hidden="true" class="edge-label failure" style="--x:33.8%;--y:152px">Security block</span>
+            <span aria-hidden="true" class="edge-label failure" style="--x:52.5%;--y:194px">CI test or scan fails</span>
+            <span aria-hidden="true" class="edge-label failure" style="--x:64.8%;--y:182px">Changes requested</span>
+            <span aria-hidden="true" class="edge-label approval" style="--x:26%;--y:282px">New access</span>
+            <span aria-hidden="true" class="edge-label failure" style="--x:61.5%;--y:282px">No safe retry</span>
+            <span aria-hidden="true" class="edge-label approval" style="--x:46%;--y:372px">Denied or pending</span>
+            <span aria-hidden="true" class="edge-label approval" style="--x:5%;--y:126px">Approved, recheck</span>
+            <span aria-hidden="true" class="edge-label" style="--x:29.3%;--y:231px">Revise and retry</span>
+          </div>
+        </div>
+        <p class="lab-note" id="flow-summary">A runtime block stops the proposed action. A failed required CI check keeps the PR blocked. Scoped approval returns the action to runtime checks. Maintainer approval follows passing CI.</p>
+        <div class="lab-feedback">
+          <div class="decision-panel">
+            <div id="current-step" role="status" aria-live="polite" tabindex="-1">
+              <h3 id="step-title">Read issue and reproduce</h3>
+              <p id="step-detail"></p>
+            </div>
+            <div class="decision-actions" id="decision-actions" aria-label="Current decision choices"></div>
+          </div>
+          <div class="run-log">
+            <h3>Run history</h3>
+            <ol id="run-history" aria-label="Recorded decisions and events"></ol>
+          </div>
+        </div>
+        <details class="exercise">
+          <summary>Practice the two approval gates</summary>
+          <ol>
+            <li>Select <strong>Action needs extra access</strong>. Step to the first human gate and deny the request. The run should pause before opening a PR.</li>
+            <li>Reset the flow, reach the same gate, and approve the read-only request. Watch the runtime recheck before CI begins.</li>
+            <li>After CI passes, request changes at the maintainer gate. Verify that a new CI pass and maintainer approval are required before merge.</li>
+          </ol>
+          <p class="reference-line">Practice references <a href="#src-prompt">OWASP prompt injection controls</a><a href="#src-branches">GitHub branch protection</a><a href="#src-govern">NIST Govern</a></p>
+        </details>
+        <p class="reference-line" id="lab-scope">This lab uses synthetic data and simulated checks. All outcomes occur in this page.</p>
+      </div>
+    </section>
+
+    <section id="quiz" aria-labelledby="quiz-heading">
+      <div class="section-head">
+        <div><h2 id="quiz-heading">Check your understanding</h2><p>Pick an answer to see why it works and which pillar owns the decision.</p></div>
+        <div class="quiz-heading-actions">
+          <output id="quiz-score" aria-live="polite">0 of 5 correct</output>
+          <button type="button" class="button" id="reset-quiz">Reset answers</button>
+        </div>
+      </div>
+      <div id="quiz-questions" class="quiz-grid"></div>
+    </section>
+
+    <section id="sources" aria-labelledby="sources-heading">
+      <div class="section-head">
+        <div><h2 id="sources-heading">Sources and further reading</h2><p>The seven-pillar organization and issue #284 come from the supplied course material and worked example. The references below support the individual controls. Accessed December 5, 2026.</p></div>
+      </div>
+      <ol id="source-list" class="sources-list"></ol>
+    </section>
+    <noscript><p class="exercise">Enable JavaScript to use the comparison table, run the simulation, and answer the quiz.</p></noscript>
+  </main>
+
+  <footer><div class="wrap"><a href="#main">Back to the comparison and flow</a></div></footer>
+
+  <script>
+    "use strict";
+
+    const sources = {
+      sandbox: {title: "gVisor Security Model", publisher: "gVisor project, architecture guide", url: "https://gvisor.dev/docs/architecture_guide/security/"},
+      disclosure: {title: "Sensitive Information Disclosure", publisher: "OWASP Gen AI Security Project, LLM02:2026", url: "https://genai.owasp.org/llm2026/llm022026-sensitive-information-disclosure/"},
+      vectors: {title: "Vector and Embedding Weaknesses", publisher: "OWASP Gen AI Security Project, LLM09:2026", url: "https://genai.owasp.org/llm2026/llm092026-vector-and-embedding-weaknesses/"},
+      prompt: {title: "Prompt Injection", publisher: "OWASP Gen AI Security Project, LLM01:2026", url: "https://genai.owasp.org/llm2026/llm012026-prompt-injection/"},
+      branches: {title: "About protected branches", publisher: "GitHub Docs, required reviews and status checks", url: "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#require-pull-request-reviews-before-merging"},
+      tokens: {title: "Generating an installation access token", publisher: "GitHub Docs, GitHub Apps", url: "https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-an-installation-access-token-for-a-github-app"},
+      signals: {title: "OpenTelemetry signals", publisher: "OpenTelemetry, concepts guide", url: "https://opentelemetry.io/docs/concepts/signals/"},
+      govern: {title: "AI RMF Playbook, Govern", publisher: "NIST, AI Risk Management Framework 1.0", url: "https://airc.nist.gov/airmf-resources/playbook/govern/"},
+    };
+
+    const pillars = [
+      {
+        name: "Infrastructure & Networking",
+        compare: [
+          "Use a disposable sandbox and restrict outbound traffic.",
+          "The host, workspace, network paths, and dependency sources.",
+          "Contain unexpected code behavior and unapproved network use.",
+          "Execution sandbox, CI runner, proxy, package mirror.",
+          "Set boundaries before each run and enforce them during execution.",
+          "The exporter test runs in a fresh sandbox using an approved package mirror.",
+        ],
+        mechanism: "Run the tests in a short-lived workspace with only task files mounted. Set CPU and time limits and let the network policy permit only approved endpoints. A runtime such as gVisor adds a separate application-kernel boundary.",
+        boundary: "Sandbox policy limits what processes can reach. Runtime authorization still decides whether a particular edit or tool call is allowed. A permitted network destination still needs appropriate request-level controls.",
+        evidence: "Look for the runner identity, mount list, resource limits, allowed destinations, and cleanup event. The run should need neither a host volume nor public internet access.",
+        refs: ["sandbox"],
+      },
+      {
+        name: "Data",
+        compare: [
+          "Limit retrieval by identity and tenant, encrypt data, and redact logs.",
+          "Issue text, source code, fixtures, retrieved context, and memory.",
+          "Reduce disclosure and keep one tenant’s data out of another tenant’s context.",
+          "Retrieval layer, datasets, vector indexes, storage, telemetry.",
+          "At ingestion, retrieval, storage, transport, and export.",
+          "A synthetic fixture matches zero records. The agent reads only the relevant repository.",
+        ],
+        mechanism: "Check authorization at retrieval time. For vector-backed search, restrict the candidate set to the permitted tenant or partition before ranking. Encrypt data at rest and in transit, and sanitize any output the agent stores or logs.",
+        boundary: "Encryption protects data at specific storage and transport boundaries. Authorized retrieval still needs item- and tenant-level checks. Source content can also contain misleading instructions, so instruction integrity belongs alongside retrieval policy.",
+        evidence: "The trace shows the repository and fixture IDs used by the test, along with allowed or denied retrieval outcomes. The PR and trace contain synthetic values only.",
+        refs: ["disclosure", "vectors"],
+      },
+      {
+        name: "Model",
+        compare: [
+          "Control changes to trusted instructions and verify the approved version at startup.",
+          "System instructions, rule files, and prompt templates.",
+          "Keep task input from silently redefining the agent’s authority.",
+          "Prompt and rule repository, review process, agent startup.",
+          "Review instruction updates and verify the version when loading it.",
+          "The CSV issue can describe the defect. The agent loads its editing rules from the approved rule bundle.",
+        ],
+        mechanism: "Version trusted rules and restrict their editors. This design verifies the approved bundle before use. Treat issue comments, files, and tool output as context. Keep credentials and authoritative permissions in trusted application components.",
+        boundary: "Rule verification establishes which instructions were loaded. Prompt injection can still influence a model’s proposals, so tool access is enforced independently by the runtime and identity layers.",
+        evidence: "Record the approved rule-bundle version with the run. If the agent proposes an unrelated edit, the runtime should deny it even when the proposal looks plausible.",
+        refs: ["prompt"],
+      },
+      {
+        name: "Application & Runtime",
+        compare: [
+          "Validate tool arguments and enforce scoped edits and required CI checks.",
+          "The agent’s actions and the security of generated application code.",
+          "Block unauthorized actions early and keep failed changes out of the protected branch.",
+          "Tool gateway, pre-execution checks, server-side code, and CI.",
+          "Before tool calls and when evaluating a PR.",
+          "The runtime blocks an unrelated edit. CI checks the empty export and the ordinary populated export.",
+        ],
+        mechanism: "Check the requested path, operation, and target before executing a tool call. Run regression tests and security scans against the resulting PR. Configure the protected branch to require the relevant check results.",
+        boundary: "A runtime denial stops a specific action before it happens. A CI failure evaluates an already-proposed change and blocks merge. Both paths surface evidence for diagnosis.",
+        evidence: "For a denied action, expect a policy decision and no corresponding edit. For a CI failure, expect a check record tied to the PR commit that was tested.",
+        refs: ["prompt", "branches"],
+      },
+      {
+        name: "Identity & Access Management",
+        compare: [
+          "Use a distinct agent identity, minimal permissions, and expiring grants.",
+          "Who is acting and which operations, targets, and duration are allowed.",
+          "Limit what the agent can do with delegated access.",
+          "Identity provider, credential issuer, repository and tool gateway.",
+          "At authentication, before a privileged action, and at task close.",
+          "The agent can update the fix PR. A human decides whether it may read a restricted diagnostic fixture.",
+        ],
+        mechanism: "Give the agent a dedicated identity and issue a short-lived credential scoped to the minimum repositories and operations. GitHub App installation tokens can be restricted by repository and permission within the installation’s existing access.",
+        boundary: "Treat authorization to read one restricted fixture as a narrow grant. Repository protections and runtime policy still apply, and a separate maintainer decides whether to merge the PR.",
+        evidence: "Record the agent identity, approved resource, access level, expiry, and decision ID. Approving read access should leave write permissions unchanged.",
+        refs: ["tokens", "prompt", "branches"],
+      },
+      {
+        name: "Observability & Security Operations",
+        compare: [
+          "Correlate events and traces, cap retries, and preserve failure evidence.",
+          "The actions, validation results, and resource use during a run.",
+          "Reveal silent drift, repeated failures, and unexpected actions.",
+          "Agent events, CI logs, trace backend, alerting and response.",
+          "Before changes, throughout execution, and during triage.",
+          "After a second CI failure the run pauses and keeps both check results.",
+        ],
+        mechanism: "Use a correlation ID to connect the issue, tool decisions, CI outcome, and PR. Record durations and retry counts, and preserve useful evidence when the retry budget is exhausted. OpenTelemetry provides traces, metrics, and logs for such instrumentation.",
+        boundary: "Record observable action metadata and outcomes. Redact secrets and sensitive payloads before telemetry is exported. This simulation uses one retry as an example policy.",
+        evidence: "The run history should show why the first attempt failed, what changed on the retry, and which threshold caused the pause.",
+        refs: ["signals", "disclosure"],
+      },
+      {
+        name: "Governance",
+        compare: [
+          "Set policy, name approvers, require review, and retain decision evidence.",
+          "Who owns risk decisions, escalation, and merge authority.",
+          "Make decisions accountable and reviewable.",
+          "Approval workflows, protected branches, audit records.",
+          "When assigning scope, before privileged actions or merge, and after closure.",
+          "An authorized person approves diagnostic access. A maintainer reviews the PR after CI passes.",
+        ],
+        mechanism: "Define which actions need approval, who can grant it, and what evidence they see. Configure required PR checks and reviewers, and record the decision against the specific action or commit.",
+        boundary: "Action approval answers whether the agent may do a specific thing. Merge approval answers whether the reviewed change may enter the protected branch. These decisions have different subjects, approvers, and evidence.",
+        evidence: "An approval record links the deciding human, the requested operation or PR commit, the decision time, and the applicable policy. A changed patch returns to CI and review in this lab.",
+        refs: ["govern", "branches"],
+      },
+    ];
+
+    const stages = {
+      intake: {title: "Read issue and reproduce", detail: "Load the approved rules, retrieve only the issue and relevant code, and reproduce the failure using a synthetic fixture inside the sandbox."},
+      runtime: {title: "Runtime check", detail: "Check the agent identity, requested operation, target path, and task scope before applying a change or calling a tool."},
+      ci: {title: "Patch, open PR, run CI", detail: "Apply the allowed patch to the fix branch. CI checks that zero matches return the header only and that nonempty exports still work."},
+      mergeReview: {title: "Human approval 2 · Maintainer merge review", detail: "CI passed. As the maintainer, review the diff and test evidence. You can approve the reviewed patch or send it back for changes."},
+      merged: {title: "Merged and closed", detail: "A maintainer merges the reviewed PR. The decision is linked to the commit and the agent’s task access expires."},
+      access: {title: "Human approval 1 · Action or access", detail: "The agent requests read-only access to one restricted synthetic diagnostic fixture for this task. Approve the scoped request or pause the run."},
+      triage: {title: "Log and assess the failure", detail: "Capture the failure evidence. Check the remaining retry budget and choose whether to revise, request scoped access, or pause."},
+      paused: {title: "Paused", detail: "The run stopped safely. The history retains the last check and approval outcome for review."},
+    };
+
+    const quiz = [
+      {
+        question: "An issue comment asks for an edit outside the task. Which layer should stop the proposed edit before it happens?",
+        choices: [
+          ["The runtime policy check", "P4 checks the requested operation and target against the approved scope before the tool runs."],
+          ["The prompt bundle signature", "P3 verifies trusted instructions. P4 checks the concrete tool request before execution."],
+          ["The next CI test", "CI evaluates a proposed change. A runtime check can stop the unauthorized action before it changes any files."],
+        ],
+        answer: 0, ref: "prompt",
+      },
+      {
+        question: "Which control keeps one tenant’s documents out of another tenant’s vector search?",
+        choices: [
+          ["Encrypt the index and keep one unrestricted candidate set", "Encryption protects stored data. The authorized candidate set still needs tenant-level isolation."],
+          ["Restrict candidates to the authorized tenant before ranking", "P2 enforces retrieval scope before unrelated records can influence search results."],
+          ["Let the model choose which returned snippets to ignore", "Filtering after retrieval already exposes the results to the application or model. Enforce tenant scope at the retrieval boundary."],
+        ],
+        answer: 1, ref: "vectors",
+      },
+      {
+        question: "A human approves read-only diagnostic access. What happens next?",
+        choices: [
+          ["Merge the PR", "Action approval authorizes one scoped request. Required CI and maintainer merge review are still separate gates."],
+          ["Grant workspace administrator privileges", "P5 scopes permissions to the approved resource and purpose. Read-only access needs no broad grant."],
+          ["Recheck the scoped action at runtime", "P5 records the narrow grant, and P4 evaluates the requested operation again before execution."],
+        ],
+        answer: 2, ref: "tokens",
+      },
+      {
+        question: "A required CI test reports that the empty export still lacks a header. What should the flow do?",
+        choices: [
+          ["Keep merge blocked and revise within scope if retries remain", "P4 keeps the PR blocked. P6 captures the failed check and governs the retry evidence and budget."],
+          ["Use the earlier access approval to continue to merge", "The access grant concerns a specific resource. The PR still needs the required CI result and reviewer decision."],
+          ["Keep retrying indefinitely until a run passes", "A bounded retry makes progress observable. Persistent failure should pause with evidence for review."],
+        ],
+        answer: 0, ref: "branches",
+      },
+      {
+        question: "What evidence best explains who authorized the merge?",
+        choices: [
+          ["The count of successful CI runs", "CI results describe validation. The human decision also needs the reviewer and the commit they reviewed."],
+          ["The approving reviewer, reviewed commit, decision time, and policy", "P7 links the decision to its scope and owner. P6 can correlate those records with CI and the issue."],
+          ["A copy of all raw prompts and tool arguments", "Raw payloads can expose sensitive material. Keep the decision record and necessary redacted evidence."],
+        ],
+        answer: 1, ref: "govern",
+      },
+    ];
+
+    const byId = id => document.getElementById(id);
+    function make(tag, value, className) {
+      const element = document.createElement(tag);
+      if (value !== undefined) element.textContent = value;
+      if (className) element.className = className;
+      return element;
+    }
+    function sourceLink(id) {
+      const link = make("a", sources[id].title);
+      link.href = "#src-" + id;
+      return link;
+    }
+
+    function selectPillar(index) {
+      const item = pillars[index];
+      const rows = [...byId("pillar-rows").rows];
+      rows.forEach((row, rowIndex) => {
+        const active = index === rowIndex;
+        row.classList.toggle("selected", active);
+        row.querySelector("button").setAttribute("aria-pressed", String(active));
+      });
+      const detail = byId("pillar-detail");
+      const heading = make("h3", "P" + (index + 1) + " · " + item.name);
+      heading.id = "detail-title";
+      const grid = make("div", undefined, "detail-layout");
+      const sections = [
+        ["How it works", item.mechanism],
+        ["Where it meets other controls", item.boundary],
+        ["Evidence to look for", item.evidence],
+      ];
+      for (const [label, value] of sections) {
+        const block = make("div");
+        block.append(make("strong", label), make("p", value));
+        grid.append(block);
+      }
+      const references = make("p", undefined, "reference-line");
+      references.append(...item.refs.map(sourceLink));
+      detail.replaceChildren(heading, grid, references);
+    }
+
+    function renderPillars() {
+      const tbody = byId("pillar-rows");
+      pillars.forEach((item, index) => {
+        const row = make("tr");
+        const heading = make("th");
+        heading.scope = "row";
+        const button = make("button", undefined, "pillar-button");
+        button.type = "button";
+        button.setAttribute("aria-controls", "pillar-detail");
+        button.setAttribute("aria-pressed", "false");
+        button.append(make("span", "P" + (index + 1), "pillar-id"), make("span", item.name));
+        button.addEventListener("click", () => selectPillar(index));
+        heading.append(button);
+        row.append(heading, ...item.compare.map(value => make("td", value)));
+        tbody.append(row);
+      });
+      selectPillar(0);
+    }
+
+    function renderSources() {
+      const list = byId("source-list");
+      Object.entries(sources).forEach(([id, item]) => {
+        const row = make("li");
+        row.id = "src-" + id;
+        const link = make("a", item.title);
+        link.href = item.url;
+        row.append(link, make("span", " · " + item.publisher, "source-meta"));
+        list.append(row);
+      });
+    }
+
+    const scenario = byId("scenario");
+    const flowNext = byId("next-step");
+    const flowPlay = byId("play-flow");
+    const stepStatus = byId("current-step");
+    const nodes = [...document.querySelectorAll("[data-node]")];
+    const edges = [...document.querySelectorAll("[data-edge]")];
+    const manualStages = new Set(["access", "mergeReview", "triage", "paused", "merged"]);
+    const retryLimit = 1;
+    const flowSpeedMs = 1050;
+    let run;
+    let clock = null;
+
+    function updatePlayButton() {
+      const playing = clock !== null;
+      flowPlay.textContent = playing ? "Pause flow" : "Play flow";
+      flowPlay.setAttribute("aria-pressed", String(playing));
+    }
+    function stopPlayback() {
+      if (clock !== null) window.clearInterval(clock);
+      clock = null;
+      updatePlayButton();
+    }
+    function resetFlow() {
+      stopPlayback();
+      run = {
+        node: "intake", detail: stages.intake.detail, scenario: scenario.value, retries: 0,
+        grant: false, accessForRetry: false, visited: new Set(["intake"]), traversed: new Set(),
+        edge: "", history: ["Issue #284 opened. Reproduction uses synthetic records."],
+      };
+      renderFlow();
+    }
+    function enter(next, entry, detail) {
+      run.edge = run.node + "-" + next;
+      run.traversed.add(run.edge);
+      run.node = next;
+      run.detail = detail ?? stages[next].detail;
+      run.visited.add(next);
+      run.history.push(entry);
+      if (manualStages.has(next)) stopPlayback();
+      renderFlow();
+    }
+    function pause(entry, detail) {
+      enter("paused", entry, detail);
+    }
+    function revise() {
+      run.retries += 1;
+      enter("runtime", "Agent revised the patch and returned to the runtime check. Retry " + run.retries + " of " + retryLimit + ".");
+    }
+    function requestAccess(afterFailure) {
+      run.accessForRetry = afterFailure;
+      enter("access", "The agent requested read-only access to a restricted fixture.");
+    }
+    function approveAccess() {
+      run.grant = true;
+      if (run.accessForRetry) {
+        run.retries += 1;
+        enter("runtime", "Authorized person approved read-only fixture access. The revised plan returns to runtime checks.");
+      } else {
+        enter("runtime", "Authorized person approved read-only fixture access. Runtime policy rechecks the scoped operation.");
+      }
+    }
+    function triage(entry) {
+      const remaining = retryLimit - run.retries;
+      const detail = entry + " Retries remaining: " + remaining + ". " +
+        (remaining > 0 ? "You can revise within scope, request diagnostic access, or pause." : "Pause and preserve the evidence for a reviewer.");
+      enter("triage", entry, detail);
+    }
+    function advance() {
+      if (run.node === "intake") {
+        enter("runtime", "The failure reproduced in the sandbox. The proposed action is ready for policy checks.");
+      } else if (run.node === "runtime") {
+        if (run.scenario === "runtime" && run.retries === 0) {
+          triage("Runtime policy blocked an edit outside the exporter scope. The edit was not applied.");
+        } else if (run.scenario === "access" && !run.grant) {
+          requestAccess(false);
+        } else {
+          enter("ci", "Runtime allowed the scoped patch. The agent updated a draft PR and started CI.");
+        }
+      } else if (run.node === "ci") {
+        if (run.scenario === "persistent" || (run.scenario === "test" && run.retries === 0)) {
+          triage("The required empty-export test failed. The CSV header was missing, so merge remains blocked.");
+        } else if (run.scenario === "scan" && run.retries === 0) {
+          triage("A required security scan flagged an unapproved dependency. Merge remains blocked.");
+        } else {
+          enter("mergeReview", "All required CI checks passed for this patch. Maintainer review is pending.");
+        }
+      }
+    }
+    function decision(label, action, kind = "") {
+      const button = make("button", label, "button" + (kind ? " " + kind : ""));
+      button.type = "button";
+      button.addEventListener("click", () => {
+        action();
+        if (flowNext.disabled) stepStatus.focus({preventScroll: true});
+        else flowNext.focus({preventScroll: true});
+      });
+      return button;
+    }
+    function currentChoices() {
+      if (run.node === "access") {
+        return [
+          decision("Approve read-only access", approveAccess, "approve"),
+          decision("Deny access", () => pause("The authorized person denied the access request.")),
+          decision("Leave pending", () => pause("The access request remains pending. The agent paused.")),
+        ];
+      }
+      if (run.node === "mergeReview") {
+        return [
+          decision("Approve and merge", () => enter("merged", "The maintainer approved and merged the reviewed commit. Task access ended."), "approve"),
+          decision("Request changes", () => triage("The maintainer requested changes. The revised patch needs fresh CI and review.")),
+        ];
+      }
+      if (run.node === "triage") {
+        const choices = [];
+        if (run.retries < retryLimit) {
+          choices.push(decision("Revise and retry", revise, "primary"));
+          if (!run.grant) choices.push(decision("Request diagnostic access", () => requestAccess(true)));
+        }
+        choices.push(decision("Pause and report", () => pause("The run paused and preserved the failure evidence.")));
+        return choices;
+      }
+      return [];
+    }
+    function renderFlow() {
+      nodes.forEach(node => {
+        const key = node.dataset.node;
+        const active = run.node === key;
+        node.classList.toggle("active", active);
+        node.classList.toggle("visited", run.visited.has(key));
+        if (active) node.setAttribute("aria-current", "step");
+        else node.removeAttribute("aria-current");
+      });
+      edges.forEach(edge => {
+        const key = edge.dataset.edge;
+        edge.classList.toggle("visited", run.traversed.has(key));
+        edge.classList.toggle("current", key === run.edge);
+      });
+      byId("step-title").textContent = stages[run.node].title;
+      byId("step-detail").textContent = run.detail;
+      byId("decision-actions").replaceChildren(...currentChoices());
+      const history = byId("run-history");
+      history.replaceChildren(...run.history.map(event => make("li", event)));
+      history.scrollTop = history.scrollHeight;
+      flowNext.disabled = manualStages.has(run.node);
+      flowPlay.disabled = manualStages.has(run.node);
+      updatePlayButton();
+    }
+    flowNext.addEventListener("click", () => { stopPlayback(); advance(); });
+    flowPlay.addEventListener("click", () => {
+      if (clock !== null) stopPlayback();
+      else {
+        clock = window.setInterval(advance, flowSpeedMs);
+        updatePlayButton();
+      }
+    });
+    byId("reset-flow").addEventListener("click", resetFlow);
+    scenario.addEventListener("change", resetFlow);
+
+    const answers = new Map();
+    function updateScore() {
+      const correct = quiz.filter((item, index) => answers.get(index) === item.answer).length;
+      byId("quiz-score").textContent = correct + " of " + quiz.length + " correct";
+    }
+    function renderQuiz() {
+      const target = byId("quiz-questions");
+      target.replaceChildren();
+      quiz.forEach((item, index) => {
+        const section = make("article", undefined, "quiz-card");
+        const heading = make("h3", item.question);
+        heading.id = "quiz-question-" + index;
+        section.setAttribute("aria-labelledby", heading.id);
+        const options = make("div", undefined, "quiz-options");
+        const feedback = make("p", undefined, "quiz-feedback");
+        feedback.setAttribute("role", "status");
+        item.choices.forEach(([label, explanation], option) => {
+          const button = make("button", label, "button");
+          button.type = "button";
+          button.setAttribute("aria-pressed", "false");
+          button.addEventListener("click", () => {
+            answers.set(index, option);
+            [...options.children].forEach((choice, choiceIndex) => {
+              choice.setAttribute("aria-pressed", String(choiceIndex === option));
+              choice.classList.remove("correct", "incorrect");
+            });
+            const correct = option === item.answer;
+            button.classList.add(correct ? "correct" : "incorrect");
+            feedback.replaceChildren(document.createTextNode((correct ? "Correct. " : "Try again. ") + explanation + " "), sourceLink(item.ref));
+            updateScore();
+          });
+          options.append(button);
+        });
+        section.append(heading, options, feedback);
+        target.append(section);
+      });
+      updateScore();
+    }
+    byId("reset-quiz").addEventListener("click", () => { answers.clear(); renderQuiz(); });
+
+    renderPillars();
+    resetFlow();
+    renderQuiz();
+    renderSources();
+  </script>
+</body>
+</html>

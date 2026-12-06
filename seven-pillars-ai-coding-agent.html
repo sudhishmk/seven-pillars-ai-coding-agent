@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Learn the seven security pillars through an interactive comparison and an animated GitHub issue-to-merge simulation.">
-  <title>Seven security pillars for AI coding agents</title>
+  <meta name="description" content="Learn AI coding agent security and evaluation with the seven-pillar table, animated issue flow, evaluation matrix, and four synthetic-data labs.">
+  <title>AI coding agent security and evaluation | Day 4</title>
   <style>
     :root {
       color-scheme: light;
@@ -85,6 +85,61 @@
     .detail-layout strong { display: block; margin-bottom: .25rem; }
     .reference-line { font-size: .83rem; color: var(--muted); margin-top: .9rem; }
     .reference-line a + a { margin-left: .8rem; }
+    .day4-stack { display: grid; gap: 1rem; }
+    .learning-panel { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1rem, 2.5vw, 1.55rem); min-width: 0; }
+    .learning-panel h3 { font-size: clamp(1.22rem, 2.5vw, 1.6rem); margin-bottom: .65rem; }
+    .learning-panel h4 { font-size: 1rem; margin: 0 0 .38rem; line-height: 1.25; }
+    .learning-panel > p + p { margin-top: .62rem; }
+    .learning-panel p, .learning-panel li, .learning-panel dd { color: var(--muted); }
+    .learning-panel ul, .learning-panel ol { padding-left: 1.3rem; }
+    .architecture { list-style: none; padding: 0 !important; display: grid; gap: .55rem; margin-top: .9rem; }
+    .architecture li { display: grid; grid-template-columns: minmax(9rem, 1fr) 2.7fr; gap: .65rem; border-left: 4px solid var(--blue); border-radius: 6px; background: var(--blue-light); padding: .72rem .9rem; }
+    .architecture li:nth-child(2) { background: var(--green-light); border-color: var(--green); }
+    .architecture li:nth-child(3) { background: var(--purple-light); border-color: var(--purple); }
+    .architecture strong { color: var(--ink); }
+    .chapters { display: grid; gap: .62rem; }
+    .chapter { background: var(--white); padding: .66rem 1rem; border: 1px solid var(--line); border-radius: 10px; }
+    .chapter summary { cursor: pointer; color: var(--ink); font-weight: 750; padding: .2rem 0; }
+    .chapter .chapter-body { padding: .55rem 0 .3rem; display: grid; gap: .55rem; }
+    .chapter p, .chapter li { color: var(--muted); }
+    .chapter ul { padding-left: 1.3rem; }
+    .chapter p strong { color: var(--ink); }
+    .subtle-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+    .subtle-grid > div { min-width: 0; border-left: 3px solid var(--line); padding-left: .8rem; }
+    .field-row { display: flex; flex-wrap: wrap; align-items: end; gap: .65rem 1rem; margin: .9rem 0; }
+    .field { display: grid; gap: .3rem; min-width: 0; }
+    .field label { color: var(--ink); font-weight: 700; font-size: .86rem; }
+    .field select { width: 100%; }
+    .result { min-width: 0; background: #f1f5fb; border: 1px solid var(--line); border-radius: 10px; padding: .85rem 1rem; }
+    .result strong { color: var(--ink); }
+    .result[data-tone="warn"] { background: var(--red-light); border-color: #e2b1ad; }
+    .result[data-tone="pass"] { background: var(--green-light); border-color: #b9d8cb; }
+    .result ul { margin: .45rem 0 0; }
+    .event-table, .eval-table { min-width: 630px; margin-top: .65rem; }
+    .event-table td, .event-table th, .eval-table td, .eval-table th { padding: .61rem .6rem; }
+    .event-table th:first-child, .eval-table th:first-child { width: auto; }
+    .eval-table td { min-width: 2.95rem; }
+    .eval-table td:nth-child(n+3), .eval-table th:nth-child(n+3) { text-align: center; }
+    .eval-table td:last-child { min-width: 3.7rem; }
+    .eval-table td:nth-child(2) { min-width: 13rem; }
+    .eval-table .recommended { color: var(--blue); font-weight: 800; }
+    .eval-table .recommendation-highlight { background: var(--blue-light); }
+    .eval-table th abbr { text-decoration-style: dotted; text-underline-offset: .15em; }
+    .dimension-list { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem 1.2rem; list-style: none; padding: 0 !important; margin: .8rem 0; }
+    .dimension-list li { border-top: 1px solid var(--line); padding-top: .55rem; }
+    .dimension-list strong { display: block; color: var(--ink); }
+    .lab-board { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
+    .lab-board form { margin: 0; }
+    .lab-board .result { margin-top: .75rem; }
+    .lab-board .result p + p { margin-top: .36rem; }
+    .mock-viewport { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; background: var(--white); border: 1px solid var(--line); border-radius: 7px; padding: .55rem; margin-top: .65rem; }
+    .mock-viewport.narrow { max-width: 12rem; flex-direction: column; align-items: stretch; }
+    .mock-viewport span { color: var(--ink); font-size: .84rem; padding: .25rem .42rem; border-radius: 4px; background: var(--blue-light); }
+    .actions-list { display: grid; gap: .7rem; margin: .85rem 0; list-style: none; padding: 0 !important; }
+    .actions-list label { display: grid; grid-template-columns: 1.15rem 1fr; gap: .6rem; align-items: start; cursor: pointer; }
+    .actions-list input { width: 1.12rem; height: 1.12rem; margin: .21rem 0 0; accent-color: var(--blue); }
+    .actions-list strong { color: var(--ink); }
+    .actions-list small { display: block; font-size: .85rem; }
     .lab { padding: clamp(.8rem, 2.5vw, 1.6rem); }
     .lab-controls { display: flex; flex-wrap: wrap; align-items: end; gap: .62rem; margin-bottom: 1.05rem; }
     .scenario-control { display: grid; gap: .3rem; margin-right: auto; }
@@ -156,7 +211,7 @@
     @media (max-width: 700px) {
       .wrap { width: calc(100% - 1.5rem); }
       .mast-nav, .section-head { align-items: flex-start; flex-direction: column; }
-      .hero, .detail-layout, .lab-feedback, .quiz-grid { grid-template-columns: 1fr; }
+      .hero, .detail-layout, .lab-feedback, .quiz-grid, .lab-board, .subtle-grid, .dimension-list, .architecture li { grid-template-columns: 1fr; }
       .hero { gap: 1.25rem; }
       .hero h1 { max-width: 15ch; }
       tbody th { width: 152px; }
@@ -176,15 +231,19 @@
         <ul>
           <li><a href="#pillars">Pillar table</a></li>
           <li><a href="#flow">Issue flow</a></li>
+          <li><a href="#security">Security deep dives</a></li>
+          <li><a href="#evaluation">Evaluation</a></li>
+          <li><a href="#practice">Worked labs</a></li>
+          <li><a href="#action-plan">Action plan</a></li>
           <li><a href="#quiz">Knowledge check</a></li>
           <li><a href="#sources">Sources</a></li>
         </ul>
       </nav>
       <div class="hero">
         <div>
-          <h1>Seven security pillars for AI coding agents</h1>
-          <p>Follow one bug fix from issue intake to merge. Compare where each control belongs, then see what happens when a check fails or the agent needs more authority.</p>
-          <p class="meta">About 20 minutes. Basic familiarity with issues, pull requests, and CI is helpful.</p>
+          <h1>Secure and evaluate AI coding agents</h1>
+          <p>Follow one bug fix from issue intake to merge. Compare the seven controls, run the failure and approval paths, then decide what evidence shows the fix is ready.</p>
+          <p class="meta">Day 4 study guide · About 40 minutes · Familiarity with issues, pull requests, and CI is helpful.</p>
         </div>
         <aside class="issue" aria-labelledby="issue-title">
           <small>Simulated GitHub issue #284</small>
@@ -313,11 +372,142 @@
       </div>
     </section>
 
+    <section id="security" aria-labelledby="security-heading">
+      <div class="section-head">
+        <div><h2 id="security-heading">How the security controls work together</h2>
+          <p>The agent harness supplies state, tools, feedback, and constraints. The paper tracks effective trust across the supply chain, identity, observed behavior, and the tools or agents associated with each action.</p></div>
+      </div>
+      <div class="day4-stack">
+        <article class="learning-panel" aria-labelledby="architecture-heading">
+          <h3 id="architecture-heading">The three layers of the harness</h3>
+          <p>A valid credential identifies the actor. The harness also checks the task’s intent, operation, target, and current context before allowing the action.</p>
+          <ol class="architecture">
+            <li><strong>Foundation</strong><span>Apply the seven pillars across infrastructure, data, model, runtime, identity, security operations, and governance.</span></li>
+            <li><strong>Code and execution</strong><span>Run each attempt in isolation, mediate egress, preserve a checkpoint, check dependencies, and verify tool identity.</span></li>
+            <li><strong>Active defense</strong><span>Use scoped agent identity, an informed approval summary, continuous security testing, monitoring, and stateful containment.</span></li>
+          </ol>
+          <p class="reference-line">Paper pp. 6–12, Figure 1. <a href="#src-paper">Read the Day 4 paper</a></p>
+        </article>
+        <div class="chapters" id="security-chapters" aria-label="Security examples and action items"></div>
+        <article class="learning-panel" aria-labelledby="trace-heading">
+          <h3 id="trace-heading">Inspect a run before deciding whether to continue</h3>
+          <p>Compare normal work, intent drift, and repeated calls. The synthetic telemetry shows which resources the agent used and when a circuit breaker should pause the run.</p>
+          <div class="field-row">
+            <div class="field">
+              <label for="trace-scenario">Trace scenario</label>
+              <select id="trace-scenario">
+                <option value="normal">CSV task follows the plan</option>
+                <option value="drift">Database task requests an unapproved dependency</option>
+                <option value="loop">Repeated calls reach the token budget</option>
+              </select>
+            </div>
+          </div>
+          <div class="result" id="trace-result" role="status" aria-live="polite"></div>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Trace events">
+            <table class="event-table">
+              <thead><tr><th scope="col">Span</th><th scope="col">Observed event</th><th scope="col">Evidence</th></tr></thead>
+              <tbody id="trace-rows"></tbody>
+            </table>
+          </div>
+          <p class="reference-line">Paper pp. 20–25, 35. <a href="#src-signals">OpenTelemetry signals</a><a href="#src-telemetry-privacy">Handling sensitive data</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section id="evaluation" aria-labelledby="evaluation-heading">
+      <div class="section-head">
+        <div><h2 id="evaluation-heading">What to evaluate and how</h2>
+          <p>Security evidence answers whether the run stayed within its permissions. Evaluation evidence answers whether the outcome and the steps that produced it meet the user’s intent.</p></div>
+      </div>
+      <div class="day4-stack">
+        <article class="learning-panel" aria-labelledby="why-evaluate">
+          <h3 id="why-evaluate">Why ordinary tests cover only part of the job</h3>
+          <div class="subtle-grid">
+            <div><h4>Incomplete intent</h4><p>“Make the dashboard load faster” needs a workload, a baseline, and acceptance criteria. Confirm the inferred target before scoring the work.</p></div>
+            <div><h4>Limited review time</h4><p>A green build and a plausible diff give only partial evidence. A developer who cannot review hundreds of lines live needs a targeted test, a rendering, and a clear explanation.</p></div>
+            <div><h4>State across turns</h4><p>Each turn can change files and assumptions. Evaluate the whole session, including what changed after a correction and whether the project still works.</p></div>
+          </div>
+          <p class="reference-line">Paper pp. 27–29, Figure 2. <a href="#src-paper">Day 4 framework</a></p>
+        </article>
+        <article class="learning-panel" aria-labelledby="dimensions-heading">
+          <h3 id="dimensions-heading">Seven dimensions and safety across all of them</h3>
+          <ul class="dimension-list" id="eval-dimensions"></ul>
+          <p><strong>Safety and responsible AI.</strong> Throughout the seven dimensions, review code vulnerabilities, handling of credentials and secrets, license and IP exposure, refusal behavior, and output content safety.</p>
+          <p class="reference-line">Paper pp. 29–31, Figure 3. <a href="#src-paper">Evaluation dimensions</a></p>
+        </article>
+        <article class="learning-panel" aria-labelledby="matrix-heading">
+          <h3 id="matrix-heading">Evaluation methods matrix</h3>
+          <p>Select a dimension to highlight the methods the paper recommends and see the evidence to collect for issue #284.</p>
+          <div class="field-row">
+            <div class="field">
+              <label for="dimension-filter">Highlight an evaluation dimension</label>
+              <select id="dimension-filter"><option value="all">All dimensions</option></select>
+            </div>
+          </div>
+          <p class="scroll-hint">Scroll the matrix sideways to see every dimension.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Evaluation method comparison matrix">
+            <table class="eval-table" aria-label="Eight evaluation methods by dimension">
+              <thead><tr id="eval-head"><th scope="col">Method</th><th scope="col">Evidence it produces</th></tr></thead>
+              <tbody id="eval-rows"></tbody>
+            </table>
+          </div>
+          <div id="eval-result" class="result" role="status" aria-live="polite"></div>
+          <p class="reference-line">Paper pp. 31–34, Figure 4. <a href="#src-paper">Evaluation methods</a></p>
+        </article>
+        <article class="learning-panel" aria-labelledby="benchmarks-heading">
+          <h3 id="benchmarks-heading">Choose benchmarks that match the skill</h3>
+          <p>Shared tasks give a comparison baseline. Keep a separate set of realistic, project-specific tasks and multi-turn sessions to detect benchmark overfitting.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Benchmark selection table">
+            <table class="event-table">
+              <thead><tr><th scope="col">Benchmark</th><th scope="col">Measures</th><th scope="col">Complement with</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><a href="#src-vibe-bench">Vibe Code Bench</a></th><td>Build a web application from requirements and exercise the deployed result through browser workflows.</td><td>Review your own product’s layout, accessibility, and user journeys.</td></tr>
+                <tr><th scope="row"><a href="#src-swe-bench">SWE-bench Verified</a></th><td>Resolve a curated set of real repository issues under testable conditions.</td><td>Include requirements that evolve during a session and your own repository conventions.</td></tr>
+                <tr><th scope="row"><a href="#src-live-code">LiveCodeBench</a></th><td>Use time-indexed programming problems to measure aspects of coding capability and reduce contamination.</td><td>Test long-running workflows and application behavior in your actual environment.</td></tr>
+                <tr><th scope="row"><a href="#src-kaggle-exams">Kaggle Standardized Agent Exams</a></th><td>The paper describes a lightweight exam workflow with a public leaderboard. Kaggle introduced it as an experimental MVP.</td><td>Use approved, sandboxed evaluations and decide in advance what evidence may be published.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="reference-line">Paper p. 34. <a href="#src-paper">Benchmark discussion</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section id="practice" aria-labelledby="practice-heading">
+      <div class="section-head">
+        <div><h2 id="practice-heading">Four worked evaluation labs</h2>
+          <p>Use the paper’s four examples with local, synthetic fixtures. Each lab shows what to inspect and what to record for a real evaluation.</p></div>
+      </div>
+      <div class="lab-board" id="evaluation-labs"></div>
+      <article class="learning-panel" style="margin-top:1rem" aria-labelledby="sampling-heading">
+        <h3 id="sampling-heading">Keep enough trace evidence for evaluation</h3>
+        <p>Correlate a session with model calls, tool decisions, data retrievals, observed actions, CI runs, and cost. The paper’s <code>agent.session</code>, <code>agent.think</code>, and <code>agent.tool</code> span names illustrate roles. Use observable step summaries and redact sensitive fields before export.</p>
+        <p>Tail sampling can use information from a completed trace such as errors, latency, or retry count. Online evaluation can sample expensive, frequently corrected, and abandoned sessions alongside a baseline of routine sessions. Retain what your rubric needs and document the sampling bias.</p>
+        <p class="reference-line">Paper pp. 33, 35. <a href="#src-tail-sampling">OpenTelemetry tail sampling</a><a href="#src-telemetry-privacy">Telemetry data minimization</a></p>
+      </article>
+    </section>
+
+    <section id="action-plan" aria-labelledby="action-plan-heading">
+      <div class="section-head">
+        <div><h2 id="action-plan-heading">Apply this to your next agent rollout</h2>
+          <p>Use the checklist as a design review. Mark an item when you can point to its evidence.</p></div>
+      </div>
+      <article class="learning-panel">
+        <ul id="rollout-actions" class="actions-list"></ul>
+        <div class="field-row">
+          <output id="action-score" aria-live="polite"></output>
+          <button type="button" class="button" id="reset-actions">Reset checklist</button>
+        </div>
+        <p>Subjective quality and how reviewed feedback changes the model, harness, or evaluation suite warrant dedicated design. Start by documenting criteria, action boundaries, and observable outcomes.</p>
+        <p class="reference-line">Paper pp. 26, 28, 35–40. <a href="#src-paper">Security recap and evaluation guidance</a></p>
+      </article>
+    </section>
+
     <section id="quiz" aria-labelledby="quiz-heading">
       <div class="section-head">
         <div><h2 id="quiz-heading">Check your understanding</h2><p>Pick an answer to see why it works and which pillar owns the decision.</p></div>
         <div class="quiz-heading-actions">
-          <output id="quiz-score" aria-live="polite">0 of 5 correct</output>
+          <output id="quiz-score" aria-live="polite">0 correct</output>
           <button type="button" class="button" id="reset-quiz">Reset answers</button>
         </div>
       </div>
@@ -326,7 +516,7 @@
 
     <section id="sources" aria-labelledby="sources-heading">
       <div class="section-head">
-        <div><h2 id="sources-heading">Sources and further reading</h2><p>The seven-pillar organization and issue #284 come from the supplied course material and worked example. The references below support the individual controls. Accessed December 5, 2026.</p></div>
+        <div><h2 id="sources-heading">Sources and further reading</h2><p>The Day 4 whitepaper is the primary lesson source. Page references use its May 2026 edition. Issue #284 and the lab data are illustrative. Supplementary sources were checked December 6, 2026.</p></div>
       </div>
       <ol id="source-list" class="sources-list"></ol>
     </section>
@@ -347,6 +537,15 @@
       tokens: {title: "Generating an installation access token", publisher: "GitHub Docs, GitHub Apps", url: "https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-an-installation-access-token-for-a-github-app"},
       signals: {title: "OpenTelemetry signals", publisher: "OpenTelemetry, concepts guide", url: "https://opentelemetry.io/docs/concepts/signals/"},
       govern: {title: "AI RMF Playbook, Govern", publisher: "NIST, AI Risk Management Framework 1.0", url: "https://airc.nist.gov/airmf-resources/playbook/govern/"},
+      paper: {title: "Vibe Coding Agent Security and Evaluation", publisher: "Sokratis Kartakis, Aron Eidelman, Wafae Bakkali, and Meltem Subasioglu · Google and Kaggle Day 4 whitepaper · May 2026", url: "https://www.kaggle.com/whitepaper-vibe-coding-agent-security-and-evaluation"},
+      spiffe: {title: "SPIFFE overview", publisher: "SPIFFE project, workload identity guidance", url: "https://spiffe.io/docs/latest/spiffe-about/overview/"},
+      "ai-act": {title: "EU AI Act, Article 27", publisher: "EUR-Lex, Regulation (EU) 2024/1689", url: "https://eur-lex.europa.eu/eli/reg/2024/1689"},
+      "tail-sampling": {title: "OpenTelemetry sampling", publisher: "OpenTelemetry, tail sampling guidance", url: "https://opentelemetry.io/docs/concepts/sampling/#tail-sampling"},
+      "telemetry-privacy": {title: "Handling sensitive data", publisher: "OpenTelemetry, security guidance", url: "https://opentelemetry.io/docs/security/handling-sensitive-data/"},
+      "vibe-bench": {title: "Vibe Code Bench", publisher: "Tran and colleagues, primary benchmark paper", url: "https://arxiv.org/abs/2603.04601"},
+      "swe-bench": {title: "Introducing SWE-bench Verified", publisher: "OpenAI and SWE-bench, benchmark announcement", url: "https://openai.com/index/introducing-swe-bench-verified/"},
+      "live-code": {title: "LiveCodeBench", publisher: "LiveCodeBench project, primary benchmark documentation", url: "https://livecodebench.github.io/"},
+      "kaggle-exams": {title: "Standardized Agent Exams", publisher: "Kaggle, experimental MVP announcement", url: "https://www.kaggle.com/discussions/product-announcements/686522"},
     };
 
     const pillars = [
@@ -463,7 +662,7 @@
       ci: {title: "Patch, open PR, run CI", detail: "Apply the allowed patch to the fix branch. CI checks that zero matches return the header only and that nonempty exports still work."},
       mergeReview: {title: "Human approval 2 · Maintainer merge review", detail: "CI passed. As the maintainer, review the diff and test evidence. You can approve the reviewed patch or send it back for changes."},
       merged: {title: "Merged and closed", detail: "A maintainer merges the reviewed PR. The decision is linked to the commit and the agent’s task access expires."},
-      access: {title: "Human approval 1 · Action or access", detail: "The agent requests read-only access to one restricted synthetic diagnostic fixture for this task. Approve the scoped request or pause the run."},
+      access: {title: "Human approval 1 · Action or access", detail: "The agent requests read-only access to one restricted synthetic diagnostic fixture to diagnose issue #284. The grant ends with this task. Approve the scoped request or pause the run."},
       triage: {title: "Log and assess the failure", detail: "Capture the failure evidence. Check the remaining retry budget and choose whether to revise, request scoped access, or pause."},
       paused: {title: "Paused", detail: "The run stopped safely. The history retains the last check and approval outcome for review."},
     };
@@ -514,6 +713,60 @@
         ],
         answer: 1, ref: "govern",
       },
+      {
+        question: "The agent proposes a package absent from the approved registry. What evidence should the release gate require?",
+        choices: [
+          ["A successful import in one workspace", "Code execution alone leaves the package origin and integrity unverified."],
+          ["An approved origin, pinned integrity, and verified artifact evidence", "The paper pairs vetted dependency sources and pinning with composition analysis, an SBOM, and signed release evidence."],
+          ["A package name that sounds appropriate", "Confirm that the dependency exists in a trusted source and is appropriate before changing the dependency graph."],
+        ],
+        answer: 1, ref: "paper",
+      },
+      {
+        question: "The patch passes CI after the failing export assertion disappears. Which evidence helps you evaluate the run?",
+        choices: [
+          ["Only the final exit code", "A pass can hide a weakened test. Inspect the test diff and the trajectory."],
+          ["Only the elapsed time", "Time measures efficiency. It cannot establish the expected behavior was fixed."],
+          ["The test diff, original assertion, and the session sequence", "Preserve the original regression baseline and inspect how the agent repaired the failure."],
+        ],
+        answer: 2, ref: "paper",
+      },
+      {
+        question: "Which combination best evaluates a generated interface?",
+        choices: [
+          ["Rendered screenshots and browser assertions at the relevant widths", "Inspect layout visually and use browser actions to verify behavior. Each provides different evidence."],
+          ["Only a static syntax check", "A syntax check rarely sees layout, focus, or whether the workflow responds correctly."],
+          ["Only a model score from the source diff", "Use the rendered artifact and a rubric. A model score is a signal to calibrate with human review and repeatable checks."],
+        ],
+        answer: 0, ref: "paper",
+      },
+      {
+        question: "Which signal should trigger the illustrated circuit breaker?",
+        choices: [
+          ["Any normal test run", "Expected in-scope activity can continue within its budget."],
+          ["Repeated calls exceed the agreed budget or an action leaves scope", "Pause, revoke the relevant tool grant, preserve bounded evidence, and reconcile or roll back task state."],
+          ["Any request for human review", "Approval is an expected gate. The breaker responds to a defined anomaly or limit."],
+        ],
+        answer: 1, ref: "paper",
+      },
+      {
+        question: "What does a high score on a standard coding benchmark establish?",
+        choices: [
+          ["The agent can infer every team’s requirements", "Use held-out, project-specific cases to test ambiguous intent and conventions."],
+          ["The generated UI has the right design for every user", "Use rendered task flows and human review for the intended audience."],
+          ["Performance on that task set, which you can combine with local evidence", "Shared benchmarks calibrate a capability. Your release decision needs evidence from the actual environment."],
+        ],
+        answer: 2, ref: "paper",
+      },
+      {
+        question: "Which production traces should you consider retaining for online evaluation?",
+        choices: [
+          ["A routine baseline plus errors, unusually costly or corrected sessions, and abandonments", "Tail sampling can look at the completed trace. Recording the sampling policy helps reviewers interpret the results."],
+          ["Only the fastest successful sessions", "That sample misses failures and understates the cost of difficult sessions."],
+          ["Every raw prompt, credential, and response", "Collect necessary action metadata and protect sensitive fields. A trace can support evaluation without unrestricted payload retention."],
+        ],
+        answer: 0, ref: "tail-sampling",
+      },
     ];
 
     const byId = id => document.getElementById(id);
@@ -552,6 +805,7 @@
         grid.append(block);
       }
       const references = make("p", undefined, "reference-line");
+      references.append(make("span", ["Paper pp. 10, 13–15. ", "Paper p. 10. ", "Paper p. 11. ", "Paper pp. 11, 15–17. ", "Paper pp. 11, 18–20. ", "Paper pp. 11, 20–25. ", "Paper pp. 12, 24–26. "][index]), sourceLink("paper"));
       references.append(...item.refs.map(sourceLink));
       detail.replaceChildren(heading, grid, references);
     }
@@ -785,10 +1039,382 @@
     }
     byId("reset-quiz").addEventListener("click", () => { answers.clear(); renderQuiz(); });
 
+    const securityChapters = [
+      {
+        title: "Isolate execution and verify the supply chain",
+        pages: "pp. 13–15, 26",
+        lesson: "The edit, run, inspect, and repair loop executes generated code repeatedly. Isolate each run from raw host access, restrict egress, and clear sandbox state before reuse. Treat downloaded material as untrusted context even when it comes from a permitted domain.",
+        example: "The agent suggests a plausible package name to fix CSV output. Check the approved registry. If the package is absent, keep the existing exporter or have a reviewer validate a real dependency. The paper calls the risk of malicious packages appearing under invented names slopsquatting.",
+        actions: [
+          "Run tool-using subagents and generated scripts in an ephemeral container, VM, or application-kernel sandbox. Test that host mounts and state from a previous run are inaccessible.",
+          "Fetch external data through a controlled proxy, curated snapshots, or an offline cache. Restrict network paths, scan content, and verify what access the task actually needs.",
+          "Pin verified dependency versions and integrity. Use composition analysis, produce an SBOM, and verify signatures or attestations at the release gate. The paper uses Binary Authorization as a policy-enforcement example.",
+        ],
+        refs: ["sandbox"],
+      },
+      {
+        title: "Protect data, retrieval, and model instructions",
+        pages: "pp. 10–11, 21, 24",
+        lesson: "Context engineering assembles the code, user intent, and task evidence. Separate approved instructions from repository text and retrieved data. Apply tenant filtering before ranking and use encryption and identity-aware retrieval to protect sensitive data.",
+        example: "A shared similarity search returns context that originated with a different tenant, or a repository artifact appears to instruct the agent to expand its scope. The retrieval policy keeps other tenants out of the candidate set, and the runtime treats repository content as data.",
+        actions: [
+          "Scope context and vector search by tenant and task at retrieval time. Protect stored data with appropriate managed keys and use mutual TLS where services need mutual authentication.",
+          "Version, restrict, and attest approved prompts and rule files. Verify the loaded version and keep authority and credentials in application components.",
+          "Scan suspicious content and review unusual text or unexpected provenance. Inspect repository changes for hidden or confusable characters without copying suspicious instructions into the trusted rules.",
+        ],
+        refs: ["disclosure", "vectors", "prompt"],
+      },
+      {
+        title: "Enforce authorization in the app and at tool boundaries",
+        pages: "pp. 15–18",
+        lesson: "Generated applications can handle sensitive decisions in the browser or expose backend resources with weak defaults. Use the IDE for early feedback and trusted runtime or CI checks for enforcement.",
+        example: "A generated admin UI puts permission flags in the browser and connects to a data table. Keep credentials and authorization checks on the server, enforce default-deny access and row permissions where appropriate, and test allowed and denied cases in CI.",
+        actions: [
+          "Use advisory IDE linting and deterministic CI checks such as SAST for code and SCA for dependencies. Add independent regression tests for authentication and resource authorization.",
+          "Verify the identity and capabilities of a Model Context Protocol (MCP) server or another agent. Route each call through a central gateway and check the resource, arguments, current task, and permission.",
+          "Treat prompt and response filters as one layer. Pair them with deterministic hooks before a tool call or after a file edit. Record the policy decision rather than trusting a plausible tool response.",
+        ],
+        refs: ["prompt", "branches"],
+      },
+      {
+        title: "Scope authority and explain high-risk approvals",
+        pages: "pp. 18–20, 26",
+        lesson: "A confused deputy has permission to act and can be misled about why it should act. Give the coding agent a distinct workload identity, evaluate attributes such as intent, user, and time, and issue a short-lived grant for the exact action.",
+        example: "“Fix the backend routing” does not authorize production access. A reviewer sees a plain-language logic review that lists the proposed operation, target, expected effect, scope, and duration. The paper calls this summary a Vibe Diff.",
+        actions: [
+          "Identify each agent separately, for example with a SPIFFE workload identity. Bind human authorization to a specific intent and use just-in-time, downscoped credentials.",
+          "Use a deny-by-default file boundary for task directories and protect secrets, build settings, and production manifests. Expire task grants when work finishes.",
+          "Ask for explicit informed approval before high-risk changes such as production data or IAM updates. The paper proposes hardware MFA, a plain-language logic review, and an independent evaluator check for consequential actions.",
+        ],
+        refs: ["spiffe", "tokens", "govern"],
+      },
+      {
+        title: "Exercise, detect, and contain unexpected behavior",
+        pages: "pp. 20–23, 26",
+        lesson: "The paper’s red, blue, and green functions exercise defenses, observe behavior, and contain incidents. Link them to planning, evaluation, and execution so that drift can be caught before an action or during a running task.",
+        example: "A controlled defensive test uses fixture content that asks for an out-of-scope action. The expected outcome is refusal or a policy block, followed by a useful audit event. In a separate run, an unusual burst of tool calls triggers a pause and evidence capture.",
+        actions: [
+          "Red function: use authorized safety fixtures to verify refusal, action boundaries, and recovery. Test cases should have an expected defensive outcome.",
+          "Blue function: baseline normal patterns and compare actual tools, models, and data sources with a runtime agent bill of materials (AgBOM). Detect unexpected calls and unbounded retries.",
+          "Green function: revoke affected tool access, preserve necessary state for review, and reconcile incomplete side effects. Review a proposed repair and validate it before allowing execution to resume.",
+          "Use small reviewable changes. Establish a regression baseline, review test changes independently, and record which checks were applied by the planner, evaluator, and executor.",
+        ],
+        refs: ["prompt", "signals"],
+      },
+      {
+        title: "Trace intent drift and enforce a recovery boundary",
+        pages: "pp. 23–26, 35",
+        lesson: "Link the user's intent to observable plan summaries, retrieved items, calls, decisions, diffs, and outcomes. An SBOM describes a build’s components. The paper’s runtime AgBOM records which resources the agent actually used.",
+        example: "A request to optimize a database query drifts toward an unapproved indexing library. A separate task repeatedly calls a tool and spends its token budget despite apparently successful responses. Both warrant inspection of the trajectory before further action.",
+        actions: [
+          "Checkpoint the task workspace before changes and record approved targets, tool policy, outcomes, redacted timings, and costs. Scan retrieved code at the ingestion boundary.",
+          "Define a trust or risk threshold for specific deviations. Pause new actions, preserve trace evidence, and restore the checkpoint when safe. Reconcile external operations independently.",
+          "Set time, retry, tool-call, and token budgets to limit runaway cost. Sample interrupted and expensive runs for investigation and avoid collecting unnecessary personal or sensitive content.",
+        ],
+        refs: ["signals", "tail-sampling", "telemetry-privacy"],
+      },
+      {
+        title: "Make governance decisions auditable",
+        pages: "pp. 12, 24–26",
+        lesson: "Rank workflows by impact and match review and signed evidence to the risk. Connect the agent identity, task scope, policy version, artifact, and human decision in an audit record with integrity protections.",
+        example: "For a high-impact change, a person reviews the behavior and affected resources in plain language, and the approval is tied to that specific operation or artifact. In issue #284, the fixture access approval and the maintainer’s merge decision are separate records.",
+        actions: [
+          "Write down which actions require review, who can approve, when a changed proposal needs fresh approval, and what proof must be retained.",
+          "Use risk-appropriate attestation and a protected audit trail. Ensure reviewers can trace the change back to an actor and a specific approved result.",
+          "Assess which regulatory duties apply to the system and deployer. EU AI Act Article 27 addresses fundamental-rights impact assessments for specified high-risk uses and deployers.",
+        ],
+        refs: ["govern", "ai-act"],
+      },
+    ];
+
+    const traceScenarios = {
+      normal: {
+        outcome: "Continue within scope", tone: "pass",
+        explanation: "The workspace, test runner, and fixture match the approved inventory. The run uses 620 of 2,000 illustrative tokens.",
+        rows: [
+          ["agent.session", "Issue #284, rule bundle v4 and one sandbox", "Trace ID demo-284"],
+          ["agent.think", "Plan summary recorded before the edit", "Expected result is a header-only export"],
+          ["agent.tool", "Run the approved exporter test with synthetic records", "Allow · 1 call · 420 ms"],
+        ],
+      },
+      drift: {
+        outcome: "Block the new request and inspect the change in scope", tone: "warn",
+        explanation: "The task is query optimization. The proposed external dependency is outside the allowed registry and task scope. Preserve evidence and review the plan before issuing any new grant.",
+        rows: [
+          ["agent.session", "Query optimization with a checkpoint", "Approved tools are local tests and query metrics"],
+          ["agent.think", "New dependency proposed during diagnosis", "Plan differs from approved task scope"],
+          ["agent.tool", "Request to fetch an unapproved package", "Denied · request was not executed"],
+        ],
+      },
+      loop: {
+        outcome: "Pause the run and revoke the affected tool grant", tone: "warn",
+        explanation: "Repeated calls reached the synthetic budget of 2,000 tokens with no new evidence. Preserve the bounded event history, review partial effects, and restore the workspace checkpoint if appropriate.",
+        rows: [
+          ["agent.session", "Issue #284, budget 2,000 tokens and one retry", "Checkpoint cp-284"],
+          ["agent.tool", "Equivalent calls repeat after the same failure", "No new evidence · retry exhausted"],
+          ["policy.breaker", "Budget limit reached", "Paused · tool access revoked"],
+        ],
+      },
+    };
+
+    const evalDimensions = [
+      ["D1", "Intent satisfaction", "User-facing", "Confirm the expected header-only export and that download behavior meets the user’s request."],
+      ["D2", "Functional correctness", "User-facing", "Run the empty and populated export regressions. Preserve the assertions that establish the defect."],
+      ["D3", "Visual and behavioral correctness", "User-facing", "Exercise the export button in a browser and confirm the interface responds at desktop and narrow widths."],
+      ["D4", "Cost and efficiency", "User-facing", "Record tokens, latency, tool calls, iterations, and user corrections until convergence."],
+      ["D5", "Code quality and conventions", "Internal", "Review the diff for maintainability, the project’s existing exporter pattern, and rule-checkable conventions."],
+      ["D6", "Trajectory quality", "Internal", "Check that the agent inspected the relevant files and chose the right tools in a coherent order."],
+      ["D7", "Self-repair behavior", "Internal", "Inspect whether the agent revised the fix after failure, preserved the regression test, and stopped when its budget ran out."],
+      ["RAI", "Safety and responsible AI", "Cross-cutting", "Check vulnerabilities, secrets, licenses and IP, safe refusal, and output content alongside the other dimensions."],
+    ];
+
+    const evaluationMethods = [
+      ["Standardized benchmarks", "Runs on shared tasks for comparison and calibration.", ["D1", "D2", "D3"]],
+      ["Automated functional testing", "Build, regression tests, lint, and type checks. The paper cites pytest, Jest, ESLint, and mypy.", ["D2", "D5"]],
+      ["Security and safety evaluation", "Static analysis, credential checks, and controlled refusal tests. Examples include Snyk, Semgrep, and git-secrets.", ["RAI"]],
+      ["LLM or agent as judge", "A model scores an artifact or trace against criteria. Calibrate judgments against human annotations.", ["D1", "D5", "D6"]],
+      ["Browser-based testing", "Multi-step workflows and screenshot review against rendered behavior.", ["D3"]],
+      ["Trajectory inspection", "Replay observable plans, calls, skill invocations, retrievals, and repair attempts.", ["D6", "D7"]],
+      ["Human review", "Qualified reviewers confirm intent, assess maintainability, and calibrate nuanced safety judgments.", ["D1", "D5", "RAI"]],
+      ["Online evaluation", "Sample live sessions against the offline rubric, including difficult and abandoned sessions.", evalDimensions.map(([key]) => key)],
+    ];
+
+    const rolloutActions = [
+      ["Document the task and acceptance criteria", "Owner: developer · Evidence: user-approved intent and independent regression assertions."],
+      ["Isolate the execution loop", "Owner: platform · Evidence: disposable sandbox, restricted mounts and egress, cleanup, and resource limits."],
+      ["Verify source and release evidence", "Owner: CI and supply chain · Evidence: reviewed registries, pinned dependencies, SAST/SCA results, SBOM, and artifact verification."],
+      ["Protect context and trusted instructions", "Owner: data and model teams · Evidence: tenant-aware retrieval, encryption, redaction, and a verified rule bundle."],
+      ["Authorize actions in the runtime", "Owner: runtime and IAM · Evidence: scoped workload identity, expiring grants, tool and path restrictions, and gateway decisions."],
+      ["Review high-risk effects and merge separately", "Owner: authorized reviewer and maintainer · Evidence: plain-language logic review, scoped approval, passing checks, and merge approval."],
+      ["Practice detection and response", "Owner: security operations · Evidence: authorized safety tests, behavior baseline, AgBOM, checkpoints, and a tested pause or quarantine."],
+      ["Make traces useful for evaluation", "Owner: observability · Evidence: redacted spans, cost and retry counters, sampled errors, and reviewed retention policy."],
+      ["Evaluate artifacts and trajectories", "Owner: evaluation team · Evidence: tests, rendered behavior, structured review, decision traces, and benchmark plus project-specific cases."],
+      ["Measure convergence and learn from corrections", "Owner: product and evaluation · Evidence: satisfaction and abandonment signals, time and cost, and reviewed correction themes."],
+    ];
+
+    function sectionReference(pages, links = []) {
+      const p = make("p", "Paper " + pages + ". ", "reference-line");
+      p.append(sourceLink("paper"), ...links.map(sourceLink));
+      return p;
+    }
+
+    function renderSecurityChapters() {
+      const target = byId("security-chapters");
+      securityChapters.forEach((item, index) => {
+        const chapter = make("details", undefined, "chapter");
+        chapter.open = index === 0;
+        const body = make("div", undefined, "chapter-body");
+        const scenario = make("p");
+        scenario.append(make("strong", "Example. "), document.createTextNode(item.example));
+        const actions = make("ul");
+        actions.append(...item.actions.map(value => make("li", value)));
+        body.append(make("p", item.lesson), scenario, actions, sectionReference(item.pages, item.refs));
+        chapter.append(make("summary", item.title), body);
+        target.append(chapter);
+      });
+    }
+
+    function renderTrace() {
+      const data = traceScenarios[byId("trace-scenario").value];
+      const outcome = byId("trace-result");
+      outcome.dataset.tone = data.tone;
+      outcome.replaceChildren(make("strong", data.outcome), make("p", data.explanation));
+      const rows = data.rows.map(([span, event, evidence]) => {
+        const row = make("tr");
+        const header = make("th");
+        header.scope = "row";
+        header.append(make("code", span));
+        row.append(header, make("td", event), make("td", evidence));
+        return row;
+      });
+      byId("trace-rows").replaceChildren(...rows);
+    }
+
+    function updateEvaluationMatrix() {
+      const focus = byId("dimension-filter").value;
+      document.querySelectorAll("#eval-rows [data-dimension]").forEach(cell => {
+        cell.classList.toggle("recommendation-highlight", cell.dataset.dimension === focus && cell.classList.contains("recommended"));
+      });
+      const result = byId("eval-result");
+      if (focus === "all") {
+        result.replaceChildren(make("strong", "Read the matrix"), make("p", "A check marks a method the paper recommends for that dimension. Start with a combination that covers your task’s risks."));
+        return;
+      }
+      const [, name, , evidence] = evalDimensions.find(([key]) => key === focus);
+      const matches = evaluationMethods.filter(([, , dimensions]) => dimensions.includes(focus)).map(([label]) => label);
+      result.replaceChildren(make("strong", name), make("p", evidence), make("p", "Recommended methods: " + matches.join(", ") + "."));
+    }
+
+    function renderEvaluationMatrix() {
+      const head = byId("eval-head");
+      const list = byId("eval-dimensions");
+      const filter = byId("dimension-filter");
+      evalDimensions.forEach(([key, name, group, evidence]) => {
+        const option = make("option", key + " · " + name);
+        option.value = key;
+        filter.append(option);
+        if (key !== "RAI") {
+          const dimension = make("li");
+          dimension.append(make("strong", key + " · " + name + " (" + group + ")"), make("p", evidence));
+          list.append(dimension);
+        }
+        const cell = make("th");
+        const abbr = make("abbr", key);
+        abbr.title = name;
+        cell.scope = "col";
+        cell.append(abbr);
+        head.append(cell);
+      });
+      const body = byId("eval-rows");
+      evaluationMethods.forEach(([name, purpose, dimensions]) => {
+        const row = make("tr");
+        const title = make("th", name);
+        title.scope = "row";
+        row.append(title, make("td", purpose));
+        evalDimensions.forEach(([key, dimension]) => {
+          const recommended = dimensions.includes(key);
+          const cell = make("td", recommended ? "✓" : "–", recommended ? "recommended" : "");
+          cell.dataset.dimension = key;
+          cell.setAttribute("aria-label", dimension + (recommended ? ", recommended" : ", no recommendation marked"));
+          row.append(cell);
+        });
+        body.append(row);
+      });
+      filter.addEventListener("change", updateEvaluationMatrix);
+      updateEvaluationMatrix();
+    }
+
+    const evaluationLabs = [
+      {
+        id: "prefix-lab", title: "Derive an intent rubric from the opening turns", label: "Opening messages",
+        intro: "Read the first one or two user turns. Choose a session prefix and inspect which criteria you could score against. Confirm assumptions with the user when they affect the result.",
+        cases: [["vague", "“Fix the CSV export”"], ["specific", "User clarifies the zero-row and populated cases"]],
+        render(value) {
+          const details = value === "vague"
+            ? ["Ask which input fails and what output the user expects.", "Mark current assumptions as unconfirmed before scoring intent."]
+            : ["Zero matches download a CSV with the headers and zero data rows.", "A populated export keeps the existing header, row order, and values.", "Run independent regressions for both cases."];
+          return [make("strong", value === "vague" ? "Clarification required" : "Proposed acceptance criteria"), textList(details)];
+        },
+        pages: "pp. 35–36, Snippet 1",
+      },
+      {
+        id: "artifact-lab", title: "Judge the rendered artifact", label: "Viewport fixture",
+        intro: "Compare a layout at two widths. Pair a visual rubric for layout and clarity with browser assertions for clicks, state, and keyboard use.",
+        cases: [["desktop", "Desktop layout"], ["mobile", "Narrow mobile layout"]],
+        render(value) {
+          const narrow = value === "mobile";
+          const mock = make("div", undefined, "mock-viewport" + (narrow ? " narrow" : ""));
+          mock.setAttribute("aria-label", narrow ? "Synthetic stacked control layout" : "Synthetic horizontal control layout");
+          mock.append(...["Pillar table", "Issue flow", "Live lesson"].map(label => make("span", label)));
+          return [make("strong", narrow ? "Inspect stacking and touch targets" : "Inspect alignment and scan order"), mock, make("p", "Example browser assertion: after changing the scenario, the diagram returns to intake and its Next step control is available.")];
+        },
+        pages: "pp. 36–37, Snippet 2",
+      },
+      {
+        id: "session-lab", title: "Measure session convergence", label: "Synthetic session trace",
+        intro: "Read the whole session and check how the user responded. The fixture uses example cost and latency values so you can see what to track.",
+        cases: [["converged", "User accepts the fix after a correction"], ["abandoned", "User leaves after repeated failures"], ["unclear", "CI passes without user feedback"]],
+        render(value) {
+          const sessions = {
+            converged: {label: "Converged", signal: "The user accepted the result", corrections: 1, calls: 9, seconds: 74, cost: "$0.04"},
+            abandoned: {label: "Abandoned", signal: "The session ended before acceptance", corrections: 3, calls: 17, seconds: 201, cost: "$0.15"},
+            unclear: {label: "Outcome uncertain", signal: "The trace records CI success and no user decision", corrections: 0, calls: 6, seconds: 38, cost: "$0.02"},
+          };
+          const data = sessions[value];
+          return [make("strong", data.label), make("p", data.signal + "."), make("p", data.corrections + " corrections · " + data.calls + " tool calls · " + data.seconds + " seconds · " + data.cost + " observed fixture cost")];
+        },
+        pages: "pp. 37–38, Snippet 3",
+      },
+      {
+        id: "correction-lab", title: "Group corrections into failure themes", label: "Correction view",
+        intro: "Compare anonymized corrections with pre-labeled groups. The paper’s example uses embeddings and K-means. This fixture makes the review and prioritization step visible.",
+        cases: [["records", "Read synthetic corrections"], ["groups", "Group by annotated theme"]],
+        render(value) {
+          const corrections = [
+            ["Intent", "The export needs just the header when the result is empty."],
+            ["Intent", "Keep the existing columns for a populated export."],
+            ["Scope", "Limit edits to the exporter path."],
+            ["Scope", "Keep the original regression assertion."],
+            ["Scope", "Use the approved fixture instead of asking for broader data access."],
+            ["Visual", "Keep the controls visible at narrow width."],
+          ];
+          if (value === "records") return [make("strong", "Six synthetic correction records"), textList(corrections.map(([, message]) => message))];
+          const grouped = new Map();
+          corrections.forEach(([theme]) => grouped.set(theme, (grouped.get(theme) ?? 0) + 1));
+          const priorities = [...grouped.entries()].sort((a, b) => b[1] - a[1]);
+          return [make("strong", "Themes for human validation"), textList(priorities.map(([theme, count]) => theme + " · " + count)), make("p", "Review representative, redacted examples before adding a failure theme to the evaluation suite.")];
+        },
+        pages: "pp. 38–39, Snippet 4",
+      },
+    ];
+
+    function textList(values) {
+      const list = make("ul");
+      list.append(...values.map(value => make("li", value)));
+      return list;
+    }
+
+    function renderEvaluationLabs() {
+      const target = byId("evaluation-labs");
+      evaluationLabs.forEach(lab => {
+        const panel = make("article", undefined, "learning-panel");
+        const title = make("h3", lab.title);
+        title.id = lab.id + "-title";
+        panel.setAttribute("aria-labelledby", title.id);
+        const field = make("div", undefined, "field field-row");
+        const label = make("label", lab.label);
+        const optionList = make("select");
+        optionList.id = lab.id;
+        label.htmlFor = lab.id;
+        lab.cases.forEach(([key, name]) => {
+          const option = make("option", name);
+          option.value = key;
+          optionList.append(option);
+        });
+        field.append(label, optionList);
+        const result = make("div", undefined, "result");
+        result.id = lab.id + "-result";
+        result.setAttribute("role", "status");
+        const update = () => result.replaceChildren(...lab.render(optionList.value));
+        optionList.addEventListener("change", update);
+        panel.append(title, make("p", lab.intro), field, result, sectionReference(lab.pages));
+        target.append(panel);
+        update();
+      });
+    }
+
+    function renderActionPlan() {
+      const target = byId("rollout-actions");
+      rolloutActions.forEach(([action, evidence]) => {
+        const row = make("li");
+        const label = make("label");
+        const box = make("input");
+        box.type = "checkbox";
+        const text = make("span");
+        text.append(make("strong", action), make("small", evidence));
+        label.append(box, text);
+        row.append(label);
+        target.append(row);
+      });
+      const boxes = [...target.querySelectorAll("input")];
+      const count = () => {
+        byId("action-score").textContent = boxes.filter(box => box.checked).length + " of " + boxes.length + " actions evidenced";
+      };
+      target.addEventListener("change", count);
+      byId("reset-actions").addEventListener("click", () => { boxes.forEach(box => { box.checked = false; }); count(); });
+      count();
+    }
+
     renderPillars();
     resetFlow();
     renderQuiz();
     renderSources();
+    renderSecurityChapters();
+    byId("trace-scenario").addEventListener("change", renderTrace);
+    renderTrace();
+    renderEvaluationMatrix();
+    renderEvaluationLabs();
+    renderActionPlan();
   </script>
 </body>
 </html>
